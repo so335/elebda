@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الإبداع التعليمية التفاعلية</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent), #fbbf24);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info), #2563eb);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Mode Cards */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .mode-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid var(--border);
+            transition: 0.3s;
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .mode-card.teacher {
+            border-color: var(--accent);
+        }
+        
+        .mode-card.student {
+            border-color: var(--primary);
+        }
+        
+        .mode-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .mode-card.teacher .mode-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+        
+        .mode-card.student .mode-icon {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+        }
+        
+        .mode-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Auth Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .error-msg.show {
+            display: block;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .login-modal.active {
+            display: flex;
+        }
+        
+        .login-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        /* App Layout */
+        .app-header {
+            display: none;
+            background: var(--card);
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .app-header.active {
+            display: flex;
+        }
+        
+        .app-logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .app-container {
+            display: none;
+        }
+        
+        .app-container.active {
+            display: flex;
+        }
+        
+        .welcome-screen.active {
+            display: block;
+        }
+        
+        .welcome-screen {
+            display: none;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: var(--card);
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px;
+            border-left: 1px solid var(--border);
+        }
+        
+        .main-content {
+            margin-right: 300px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        /* Chapter Card */
+        .chapter-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .chapter-card:hover {
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        .chapter-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .chapter-count {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+        
+        /* Content Area */
+        .content-area {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--card);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 3000;
+            display: none;
+        }
+        
+        .toast.success {
+            border-right: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-right: 4px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-right: 4px solid var(--info);
+        }
+        
+        .toast.show {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Interactive Content Styles */
+        .interactive-element {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed var(--primary);
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: right;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .quiz-option.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .game-container {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .game-title {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .matching-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .matching-item {
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .matching-item:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+        
+        .matching-item.selected {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        .matching-item.matched {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .ordering-game {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .ordering-item {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: grab;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ordering-item:hover {
+            border-color: var(--accent);
+        }
+        
+        .ordering-item.dragging {
+            opacity: 0.5;
+        }
+        
+        .ordering-item.correct-order {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .ordering-item.wrong-order {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        /* Image & Video Container */
+        .media-container {
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .media-container img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .media-container video {
+            width: 100%;
+            border-radius: 15px;
+        }
+        
+        .media-caption {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* Comment Section */
+        .comments-section {
+            margin-top: 30px;
+            border-top: 2px solid var(--border);
+            padding-top: 20px;
+        }
+        
+        .comment {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+        }
+        
+        .comment-date {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+        
+        .comment-body {
+            line-height: 1.6;
+        }
+        
+        .comment-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .comment-form input {
+            flex: 1;
+        }
+        
+        /* Editor Styles */
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 12px 12px 0 0;
+            border: 2px solid var(--primary);
+            border-bottom: none;
+        }
+        
+        .editor-btn {
+            padding: 10px 14px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 42px;
+            height: 42px;
+        }
+        
+        .editor-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        
+        .editor-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .editor-divider {
+            width: 2px;
+            height: 42px;
+            background: var(--border);
+            margin: 0 8px;
+        }
+        
+        .editor-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        
+        .color-picker {
+            width: 40px;
+            height: 42px;
+            padding: 4px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: white;
+        }
+        
+        .color-picker:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .font-size-select {
+            padding: 8px 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .font-size-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .editor-content {
+            min-height: 250px;
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            outline: none;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        .editor-content:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .editor-content img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .editor-content a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .editor-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .editor-content table td, 
+        .editor-content table th {
+            border: 2px solid var(--border);
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .editor-content blockquote {
+            border-right: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin: 15px 0;
+            background: var(--bg);
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px 0;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Teacher Tools Panel */
+        .teacher-tools {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--accent);
+        }
+        
+        .teacher-tools-title {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tool-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tool-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Score Display */
+        .score-display {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .team-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .team-info {
+            flex: 1;
+        }
+        
+        .team-name {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .team-role {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        /* True/False Quiz */
+        .true-false-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .tf-option {
+            padding: 20px 40px;
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .tf-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .tf-option.true:hover,
+        .tf-option.true.selected {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .tf-option.false:hover,
+        .tf-option.false.selected {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Fill Blanks */
+        .fill-blank {
+            display: inline-block;
+            min-width: 100px;
+            padding: 5px 10px;
+            border-bottom: 2px solid var(--primary);
+            outline: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .fill-blank:focus {
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        /* Match Results */
+        .match-result {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .match-result.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+        
+        .match-result.fail {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                border-left: none;
+                border-top: 1px solid var(--border);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .matching-game {
+                grid-template-columns: 1fr;
+            }
+            
+            .true-false-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; margin-bottom: 30px;">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <p>جاري تحميل منصة الإبداع التعليمية...</p>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen active" id="welcomeScreen">
+        <div class="header">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>منصة الإبداع التعليمية</h1>
+            <p>المنصة التعليمية التفاعلية الأولى</p>
+        </div>
+        
+        <div class="container">
+            <!-- Team Section -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-star" style="color: var(--accent);"></i>
+                    فريق العمل المتميز
+                </h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar"><i class="fas fa-pen-alt"></i></div>
+                        <div class="team-info">
+                            <div class="team-name">أ. سوزان كليب</div>
+                            <div class="team-role">إعداد</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar"><i class="fas fa-pen-nib"></i></div>
+                        <div class="team-info">
+                            <div class="team-name">أ. جيهان فراج</div>
+                            <div class="team-role">منسقة القسم</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar"><i class="fas fa-crown"></i></div>
+                        <div class="team-info">
+                            <div class="team-name">أ. مردة يوسف بوعلي</div>
+                            <div class="team-role">المديرة المساعدة</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="team-info">
+                            <div class="team-name">أ. هنادي علي فارس</div>
+                            <div class="team-role">مديرة المدرسة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Student Dashboard -->
+            <div class="card" id="studentDashboard" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px; padding: 25px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 15px; color: white; flex-wrap: wrap;">
+                    <div style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div style="flex: 1; min-width: 150px;">
+                        <h2 id="studentName" style="margin-bottom: 5px;">مرحباً!</h2>
+                        <p id="studentJoin" style="opacity: 0.9; font-size: 0.9rem;">تاريخ التسجيل: </p>
+                        <p id="lastSync" style="opacity: 0.8; font-size: 0.8rem; margin-top: 5px; display: none;">
+                            <i class="fas fa-cloud"></i> <span>آخر مزامنة: </span><span id="syncTime">لم تتم</span>
+                        </p>
+                    </div>
+                    <button class="logout-btn" onclick="studentLogout()" style="background: rgba(255,255,255,0.2); border: none; padding: 10px 20px; border-radius: 10px; color: white; cursor: pointer; font-weight: bold;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="completedLessons">0</div>
+                        <div class="stat-label">الدروس المكتملة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalScore">0</div>
+                        <div class="stat-label">النقاط</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="achievementsCount">0</div>
+                        <div class="stat-label">الإنجازات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="quizzesCount">0</div>
+                        <div class="stat-label">الاختبارات</div>
+                    </div>
+                </div>
+                
+                <!-- Cloud Sync Section -->
+                <div class="card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border: 2px solid var(--success);">
+                    <h3 style="color: var(--success); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        حفظ تقدمك على السحابة
+                    </h3>
+                    <p style="color: #6b7280; margin-bottom: 15px; font-size: 0.9rem;">
+                        احفظ تقدمك واستعيده من أي جهاز باستخدام حسابك السحابي المجاني
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                        <button class="btn btn-success" onclick="saveToCloud()" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            حفظ
+                        </button>
+                        <button class="btn btn-info" onclick="loadFromCloud()" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-cloud-download-alt"></i>
+                            استعادة
+                        </button>
+                        <button class="btn btn-outline" onclick="showCloudSettings()" style="width: 100%; justify-content: center; border-color: var(--primary); color: var(--primary);">
+                            <i class="fas fa-cog"></i>
+                            الإعدادات
+                        </button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                        <button class="btn btn-outline" onclick="exportProgress()" style="width: 100%; justify-content: center; border-color: var(--accent); color: var(--accent);">
+                            <i class="fas fa-file-export"></i>
+                            تصدير
+                        </button>
+                        <label class="btn btn-outline" onclick="document.getElementById('importFile').click()" style="width: 100%; justify-content: center; border-color: var(--info); color: var(--info); cursor: pointer;">
+                            <i class="fas fa-file-import"></i>
+                            استيراد
+                            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importProgress(event)">
+                        </label>
+                    </div>
+                    
+                    <div id="cloudStatus" style="margin-top: 15px; padding: 10px; border-radius: 8px; display: none;"></div>
+                </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="enterStudentMode()" style="width: 100%; justify-content: center; padding: 18px; margin-top: 20px;">
+                    <i class="fas fa-play"></i>
+                    بدء التعلم الآن
+                </button>
+            </div>
+            
+            <!-- Student Auth Section -->
+            <div class="card" id="studentAuthSection">
+                <h2 class="card-title">
+                    <i class="fas fa-user-graduate"></i>
+                    منطقة الطلاب
+                </h2>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab(this, 'login')">دخول</button>
+                    <button class="auth-tab" onclick="switchTab(this, 'register')">تسجيل جديد</button>
+                </div>
+                
+                <div class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم المستخدم</label>
+                        <input type="text" class="form-input" id="studentUsername" placeholder="أدخل اسم المستخدم">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" class="form-input" id="studentPassword" placeholder="أدخل كلمة المرور">
+                    </div>
+                    <p class="error-msg" id="loginError"></p>
+                    <button class="btn btn-primary btn-block" onclick="studentLogin()" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-sign-in-alt"></i>
+                        دخول
+                    </button>
+                </div>
+                
+                <div class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" id="registerName" placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسم المستخدم</label>
+                        <input type="text" class="form-input" id="registerUsername" placeholder="أدخل اسم المستخدم">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" class="form-input" id="registerPassword" placeholder="أدخل كلمة المرور">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تأكيد كلمة المرور</label>
+                        <input type="password" class="form-input" id="registerConfirm" placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    <p class="error-msg" id="registerError"></p>
+                    <button class="btn btn-success btn-block" onclick="studentRegister()" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-user-plus"></i>
+                        إنشاء حساب
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mode Selection -->
+            <div class="modes-grid" id="modesContainer">
+                <div class="mode-card teacher" onclick="openTeacherLogin()">
+                    <div class="mode-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="mode-name">وضع المعلم</h3>
+                    <p class="mode-desc">إضافة وحذف الفصول والدروس<br>إنشاء اختبارات وألعاب تفاعلية<br>إرفاق صور وفيديوهات</p>
+                    <span style="display: inline-block; margin-top: 15px; padding: 5px 15px; background: rgba(245, 158, 11, 0.1); color: var(--accent); border-radius: 20px; font-size: 0.85rem;">
+                        <i class="fas fa-lock"></i> محمي بكلمة مرور
+                    </span>
+                </div>
+                
+                <div class="mode-card student" onclick="enterStudentMode()">
+                    <div class="mode-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="mode-name">وضع الطالب</h3>
+                    <p class="mode-desc">تصفح الدروس والمحتوى التعليمي<br>إجراء الاختبارات والألعاب<br>متابعة تقدمك ونقاطك</p>
+                    <span style="display: inline-block; margin-top: 15px; padding: 5px 15px; background: rgba(79, 70, 229, 0.1); color: var(--primary); border-radius: 20px; font-size: 0.85rem;">
+                        <i class="fas fa-user"></i> دخول مباشر
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Teacher Login Modal -->
+    <div class="login-modal" id="teacherLoginModal">
+        <div class="login-box">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent), #fbbf24); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin: 0 auto 25px;">
+                <i class="fas fa-key"></i>
+            </div>
+            <h2 style="margin-bottom: 10px;">تسجيل دخول المعلم</h2>
+            <p style="color: #6b7280; margin-bottom: 25px;">أدخل كلمة المرور للوصول إلى أدوات التأليف</p>
+            <input type="password" class="form-input login-input" id="teacherPassword" placeholder="••••" maxlength="10" style="text-align: center; letter-spacing: 8px; font-size: 1.5rem;">
+            <p class="error-msg" id="teacherError" style="text-align: right;">كلمة المرور غير صحيحة!</p>
+            <button class="btn btn-warning btn-block" onclick="verifyTeacherLogin()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-sign-in-alt"></i>
+                دخول
+            </button>
+            <button class="btn" onclick="closeTeacherLogin()" style="width: 100%; justify-content: center; margin-top: 10px; background: var(--bg);">
+                إلغاء
+            </button>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Lesson Modal -->
+    <div class="login-modal" id="lessonEditorModal">
+        <div class="login-box" style="max-width: 700px;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent), #fbbf24); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin: 0 auto 25px;">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h2 style="margin-bottom: 20px;">إنشاء/تعديل درس</h2>
+            
+            <div class="form-group">
+                <label class="form-label">عنوان الدرس</label>
+                <input type="text" class="form-input" id="lessonTitle" placeholder="أدخل عنوان الدرس">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">محتوى الدرس</label>
+                <div class="editor-toolbar">
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="formatText('bold')" title="نص عريض"><i class="fas fa-bold"></i></button>
+                        <button class="editor-btn" onclick="formatText('italic')" title="نص مائل"><i class="fas fa-italic"></i></button>
+                        <button class="editor-btn" onclick="formatText('underline')" title="خط تحت النص"><i class="fas fa-underline"></i></button>
+                        <button class="editor-btn" onclick="formatText('strikeThrough')" title="خط وسط النص"><i class="fas fa-strikethrough"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <select class="font-size-select" onchange="changeFontSize(this.value)" title="حجم الخط">
+                            <option value="1">ممتاز</option>
+                            <option value="2">كبير</option>
+                            <option value="3" selected>عادي</option>
+                            <option value="4">متوسط</option>
+                            <option value="5">صغير</option>
+                        </select>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <input type="color" class="color-picker" onchange="changeTextColor(this.value)" title="لون النص" id="textColorPicker">
+                        <button class="editor-btn" onclick="formatText('foreColor', '#10b981')" style="color: var(--success);" title="لون أخضر"><i class="fas fa-font"></i></button>
+                        <button class="editor-btn" onclick="formatText('foreColor', '#f59e0b')" style="color: var(--accent);" title="لون برتقالي"><i class="fas fa-font"></i></button>
+                        <button class="editor-btn" onclick="formatText('foreColor', '#ef4444')" style="color: var(--danger);" title="لون أحمر"><i class="fas fa-font"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="formatText('insertUnorderedList')" title="قائمة نقطية"><i class="fas fa-list-ul"></i></button>
+                        <button class="editor-btn" onclick="formatText('insertOrderedList')" title="قائمة رقمية"><i class="fas fa-list-ol"></i></button>
+                        <button class="editor-btn" onclick="formatText('indent')" title="زيادة المسافة"><i class="fas fa-indent"></i></button>
+                        <button class="editor-btn" onclick="formatText('outdent')" title="تقليل المسافة"><i class="fas fa-outdent"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="formatText('justifyLeft')" title="محاذاة لليمين"><i class="fas fa-align-right"></i></button>
+                        <button class="editor-btn" onclick="formatText('justifyCenter')" title="محاذاة للوسط"><i class="fas fa-align-center"></i></button>
+                        <button class="editor-btn" onclick="formatText('justifyRight')" title="محاذاة لليسار"><i class="fas fa-align-left"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="insertHeading()" title="عنوان"><i class="fas fa-heading"></i></button>
+                        <button class="editor-btn" onclick="insertHR()" title="سطر فاصل"><i class="fas fa-minus"></i></button>
+                        <button class="editor-btn" onclick="insertQuote()" title="اقتباس"><i class="fas fa-quote-right"></i></button>
+                        <button class="editor-btn" onclick="insertTable()" title="إدراج جدول"><i class="fas fa-table"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="insertLink()" title="إضافة رابط"><i class="fas fa-link"></i></button>
+                        <button class="editor-btn" onclick="removeLink()" title="إزالة رابط"><i class="fas fa-unlink"></i></button>
+                        <button class="editor-btn" onclick="insertEmoji()" title="إضافة إيموجي"><i class="far fa-smile"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="formatText('undo')" title="تراجع"><i class="fas fa-undo"></i></button>
+                        <button class="editor-btn" onclick="formatText('redo')" title="إعادة"><i class="fas fa-redo"></i></button>
+                    </div>
+                    
+                    <div class="editor-divider"></div>
+                    
+                    <div class="editor-group">
+                        <button class="editor-btn" onclick="clearContent()" title="مسح المحتوى" style="color: var(--danger);"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+                
+                <div class="editor-content" id="lessonContent" contenteditable="true" placeholder="ابدأ بكتابة درسك هنا..."></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-image" style="color: var(--primary);"></i>
+                    إرفاق صور (اختياري)
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="file-upload" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem;"></i>
+                        <p style="margin-top: 10px; font-weight: bold;">إضافة صورة</p>
+                        <p style="font-size: 0.85rem; color: #6b7280;">JPG, PNG, GIF</p>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    </div>
+                    
+                    <div class="file-upload" style="border-color: var(--info);">
+                        <i class="fas fa-link" style="font-size: 2.5rem; color: var(--info);"></i>
+                        <p style="margin-top: 10px; font-weight: bold;">رابط صورة</p>
+                        <input type="text" id="imageUrlInput" placeholder="https://example.com/image.jpg" style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 5px; margin-top: 5px;" onchange="handleImageUrl(this.value)">
+                    </div>
+                </div>
+                
+                <div id="imagePreview" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 15px;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-video" style="color: var(--success);"></i>
+                    إرفاق فيديو (اختياري)
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="file-upload" onclick="document.getElementById('videoInput').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem;"></i>
+                        <p style="margin-top: 10px; font-weight: bold;">رفع فيديو</p>
+                        <p style="font-size: 0.85rem; color: #6b7280;">MP4, WebM</p>
+                        <input type="file" id="videoInput" accept="video/*" style="display: none;" onchange="handleVideoUpload(event)">
+                    </div>
+                    
+                    <div class="file-upload" style="border-color: var(--accent);">
+                        <i class="fas fa-link" style="font-size: 2.5rem; color: var(--accent);"></i>
+                        <p style="margin-top: 10px; font-weight: bold;">رابط فيديو</p>
+                        <input type="text" id="videoUrlInput" placeholder="https://youtube.com/..." style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 5px; margin-top: 5px;" onchange="handleVideoUrl(this.value)">
+                    </div>
+                    
+                    <div class="file-upload" style="border-color: var(--danger);">
+                        <i class="fab fa-youtube" style="font-size: 2.5rem; color: var(--danger);"></i>
+                        <p style="margin-top: 10px; font-weight: bold;">يوتيوب</p>
+                        <input type="text" id="youtubeUrlInput" placeholder="معرف الفيديو" style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 5px; margin-top: 5px;" onchange="handleYoutubeUrl(this.value)">
+                    </div>
+                </div>
+                
+                <div id="videoPreview" style="margin-top: 15px;"></div>
+            </div>
+            
+            <p class="error-msg" id="lessonError"></p>
+            
+            <button class="btn btn-warning btn-block" onclick="saveLesson()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-save"></i>
+                حفظ الدرس
+            </button>
+            <button class="btn btn-block" onclick="closeLessonEditor()" style="width: 100%; justify-content: center; margin-top: 10px; background: var(--bg);">
+                إلغاء
+            </button>
+        </div>
+    </div>
+    
+    <!-- Add Quiz Modal -->
+    <div class="login-modal" id="quizEditorModal">
+        <div class="login-box" style="max-width: 600px;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--info), #2563eb); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin: 0 auto 25px;">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h2 style="margin-bottom: 20px;">إنشاء اختبار تفاعلي</h2>
+            
+            <div class="form-group">
+                <label class="form-label">عنوان الاختبار</label>
+                <input type="text" class="form-input" id="quizTitle" placeholder="أدخل عنوان الاختبار">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">نوع السؤال</label>
+                <select class="form-input" id="questionType" onchange="changeQuestionType()">
+                    <option value="multiple">اختيار من متعدد</option>
+                    <option value="truefalse">صح أم خطأ</option>
+                    <option value="fill">املأ الفراغات</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">السؤال</label>
+                <textarea class="form-input" id="quizQuestion" placeholder="أدخل السؤال هنا"></textarea>
+            </div>
+            
+            <!-- Multiple Choice Options -->
+            <div id="multipleOptions" class="form-group">
+                <label class="form-label">الخيارات</label>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="radio" name="correctOption" value="0" checked>
+                    <input type="text" class="form-input" id="option0" placeholder="الخيار الأول">
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="radio" name="correctOption" value="1">
+                    <input type="text" class="form-input" id="option1" placeholder="الخيار الثاني">
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="radio" name="correctOption" value="2">
+                    <input type="text" class="form-input" id="option2" placeholder="الخيار الثالث">
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <input type="radio" name="correctOption" value="3">
+                    <input type="text" class="form-input" id="option3" placeholder="الخيار الرابع">
+                </div>
+            </div>
+            
+            <!-- True/False Options -->
+            <div id="trueFalseOptions" class="form-group" style="display: none;">
+                <label class="form-label">الإجابة الصحيحة</label>
+                <div class="true-false-options">
+                    <div class="tf-option true" onclick="selectTrueFalse(this, true)">صح</div>
+                    <div class="tf-option false" onclick="selectTrueFalse(this, false)">خطأ</div>
+                </div>
+            </div>
+            
+            <!-- Fill Blanks -->
+            <div id="fillBlanksOptions" class="form-group" style="display: none;">
+                <label class="form-label">الإجابة الصحيحة (الكلمة)</label>
+                <input type="text" class="form-input" id="fillBlankAnswer" placeholder="أدخل الكلمة الصحيحة">
+                <p style="color: #6b7280; font-size: 0.85rem; margin-top: 5px;">سيتم إظهار فراغ في النص للطالب ليملأه</p>
+            </div>
+            
+            <p class="error-msg" id="quizError"></p>
+            
+            <button class="btn btn-info btn-block" onclick="addQuestionToQuiz()" style="width: 100%; justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-plus"></i>
+                إضافة سؤال للاختبار
+            </button>
+            
+            <div id="quizQuestionsList" style="margin: 20px 0; padding: 15px; background: var(--bg); border-radius: 10px;">
+                <p style="color: #6b7280; text-align: center;">لم يتم إضافة أسئلة بعد</p>
+            </div>
+            
+            <button class="btn btn-success btn-block" onclick="saveQuiz()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-save"></i>
+                حفظ الاختبار
+            </button>
+            <button class="btn btn-block" onclick="closeQuizEditor()" style="width: 100%; justify-content: center; margin-top: 10px; background: var(--bg);">
+                إلغاء
+            </button>
+        </div>
+    </div>
+    
+    <!-- Add Game Modal -->
+    <div class="login-modal" id="gameEditorModal">
+        <div class="login-box" style="max-width: 600px;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success), #059669); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin: 0 auto 25px;">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h2 style="margin-bottom: 20px;">إنشاء لعبة تعليمية</h2>
+            
+            <div class="form-group">
+                <label class="form-label">عنوان اللعبة</label>
+                <input type="text" class="form-input" id="gameTitle" placeholder="أدخل عنوان اللعبة">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">نوع اللعبة</label>
+                <select class="form-input" id="gameType" onchange="changeGameType()">
+                    <option value="matching">لعبة المطابقة</option>
+                    <option value="ordering">لعبة الترتيب</option>
+                </select>
+            </div>
+            
+            <!-- Matching Game -->
+            <div id="matchingGameFields" class="form-group">
+                <label class="form-label">أزواج المطابقة (العنصر - التعريف/الترجمة)</label>
+                <div id="matchingPairs">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" class="form-input" id="matchLeft0" placeholder="العنصر الأول">
+                        <input type="text" class="form-input" id="matchRight0" placeholder="التعريف الأول">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" class="form-input" id="matchLeft1" placeholder="العنصر الثاني">
+                        <input type="text" class="form-input" id="matchRight1" placeholder="التعريف الثاني">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" class="form-input" id="matchLeft2" placeholder="العنصر الثالث">
+                        <input type="text" class="form-input" id="matchRight2" placeholder="التعريف الثالث">
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="addMatchingPair()" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-plus"></i>
+                    إضافة زوج آخر
+                </button>
+            </div>
+            
+            <!-- Ordering Game -->
+            <div id="orderingGameFields" class="form-group" style="display: none;">
+                <label class="form-label">ترتيب العناصر بشكل صحيح</label>
+                <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 10px;">أدخل العناصر بالترتيب الصحيح</p>
+                <div id="orderingItems">
+                    <input type="text" class="form-input" id="orderItem0" placeholder="العنصر الأول (الأول بالترتيب)" style="margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="orderItem1" placeholder="العنصر الثاني" style="margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="orderItem2" placeholder="العنصر الثالث" style="margin-bottom: 10px;">
+                </div>
+                <button class="btn btn-outline" onclick="addOrderingItem()" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-plus"></i>
+                    إضافة عنصر آخر
+                </button>
+            </div>
+            
+            <p class="error-msg" id="gameError"></p>
+            
+            <button class="btn btn-success btn-block" onclick="saveGame()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-save"></i>
+                حفظ اللعبة
+            </button>
+            <button class="btn btn-block" onclick="closeGameEditor()" style="width: 100%; justify-content: center; margin-top: 10px; background: var(--bg);">
+                إلغاء
+            </button>
+        </div>
+    </div>
+    
+    <!-- Cloud Settings Modal -->
+    <div class="login-modal" id="cloudSettingsModal">
+        <div class="login-box" style="max-width: 500px;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success), #059669); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin: 0 auto 25px;">
+                <i class="fas fa-cloud"></i>
+            </div>
+            <h2 style="margin-bottom: 10px;">إعدادات السحابة</h2>
+            <p style="color: #6b7280; margin-bottom: 25px; font-size: 0.9rem;">
+                للحصول على مزامنة حقيقية عبر الأجهزة، استخدم خدمة jsonbin.io المجانية
+            </p>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-key"></i>
+                    JSONBin API Key
+                </label>
+                <input type="text" class="form-input" id="apiKeyInput" placeholder="أدخل API Key من jsonbin.io">
+                <p style="font-size: 0.8rem; color: #6b7280; margin-top: 5px;">
+                    احصل على مفتاح مجاني من: <a href="https://jsonbin.io" target="_blank" style="color: var(--primary);">jsonbin.io</a>
+                </p>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-box"></i>
+                    Bin ID
+                </label>
+                <input type="text" class="form-input" id="binIdInput" placeholder="أدخل معرف الـ Bin">
+                <p style="font-size: 0.8rem; color: #6b7280; margin-top: 5px;">
+                    أنشئ Bin جديد وضع معرفه هنا
+                </p>
+            </div>
+            
+            <button class="btn btn-info btn-block" onclick="testCloudConnection()" style="width: 100%; justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-wifi"></i>
+                اختبار الاتصال
+            </button>
+            
+            <button class="btn btn-success btn-block" onclick="saveCloudSettings()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-save"></i>
+                حفظ الإعدادات
+            </button>
+            <button class="btn btn-block" onclick="document.getElementById('cloudSettingsModal').classList.remove('active')" style="width: 100%; justify-content: center; margin-top: 10px; background: var(--bg);">
+                إلغاء
+            </button>
+            
+            <div style="margin-top: 20px; padding: 15px; background: var(--bg); border-radius: 10px; font-size: 0.85rem;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">خطوات الإعداد:</h4>
+                <ol style="padding-right: 20px; color: #6b7280; line-height: 1.8;">
+                    <li>سجل في <a href="https://jsonbin.io" target="_blank" style="color: var(--primary);">jsonbin.io</a> مجاناً</li>
+                    <li>أنشئ Bin جديد واحصل على Bin ID</li>
+                    <li>انسخ API Key من إعدادات حسابك</li>
+                    <li>أدخل البيانات هنا واضغط "حفظ"</li>
+                    <li>يمكنك الآن المزامنة من أي جهاز!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <!-- App Header -->
+    <header class="app-header" id="appHeader">
+        <div class="app-logo" onclick="goHome()">
+            <i class="fas fa-graduation-cap"></i>
+            <span>الإبداع</span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn" onclick="toggleTheme()" style="background: var(--bg);">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn" onclick="showWelcome()" style="background: var(--bg);">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main App Container -->
+    <div class="app-container" id="appContainer">
+        <aside class="sidebar">
+            <h3 style="margin-bottom: 20px; color: #6b7280; font-size: 0.85rem; font-weight: bold;">الفصول الدراسية</h3>
+            <div id="chaptersList"></div>
+            
+            <!-- Teacher Tools (Only visible to teachers) -->
+            <div id="teacherTools" style="display: none; margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--border);">
+                <h4 style="color: var(--accent); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-tools"></i>
+                    أدوات المعلم
+                </h4>
+                <button class="tool-btn" onclick="openLessonEditor()">
+                    <i class="fas fa-plus-circle"></i>
+                    إضافة درس
+                </button>
+                <button class="tool-btn" onclick="openQuizEditor()">
+                    <i class="fas fa-clipboard-check"></i>
+                    إضافة اختبار
+                </button>
+                <button class="tool-btn" onclick="openGameEditor()">
+                    <i class="fas fa-gamepad"></i>
+                    إضافة لعبة
+                </button>
+                <button class="tool-btn" onclick="deleteChapter()">
+                    <i class="fas fa-trash"></i>
+                    حذف فصل
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div class="content-area" id="mainContent"></div>
+        </main>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // Application Data
+        let currentMode = 'guest';
+        let currentStudent = null;
+        let isTeacher = false;
+        let currentChapterIndex = 0;
+        let currentQuiz = { title: '', questions: [] };
+        let uploadedImages = [];
+        let uploadedVideos = [];
+        
+        // Book Data Structure
+        let bookData = {
+            chapters: [
+                {
+                    id: 1,
+                    title: 'مهارات التفكير النقدي',
+                    lessons: [
+                        { 
+                            id: 101, 
+                            title: 'مقدمة في التفكير النقدي', 
+                            content: '<h2>مقدمة في التفكير النقدي</h2><p>التفكير النقدي هو القدرة على تحليل المعلومات وتقييمها بشكل موضوعي.</p><h3>أهمية التفكير النقدي</h3><ul><li>يساعد في اتخاذ قرارات أفضل</li><li>يعزز القدرة على حل المشكلات</li><li>يطور مهارات التحليل والتركيز</li></ul>',
+                            images: [],
+                            videos: [],
+                            quiz: null,
+                            game: null,
+                            comments: []
+                        }
+                    ],
+                    quiz: null,
+                    game: null
+                }
+            ]
+        };
+        
+        const ACHIEVEMENTS = [
+            { id: 'first_lesson', name: 'الخطوة الأولى', desc: 'إكمال أول درس', icon: '🎯', requirement: 1 },
+            { id: 'active_learner', name: 'متعلم نشط', desc: 'إكمال 5 دروس', icon: '⭐', requirement: 5 },
+            { id: 'quiz_master', name: 'أستاذ الاختبارات', desc: 'إكمال 3 اختبارات', icon: '🎓', requirement: 3 },
+            { id: 'game_champion', name: 'بطل الألعاب', desc: 'الفوز في 3 ألعاب', icon: '🏆', requirement: 3 }
+        ];
+        
+        // Student Management
+        function getStudents() {
+            return JSON.parse(localStorage.getItem('alEbadStudents') || '[]');
+        }
+        
+        function saveStudents(students) {
+            localStorage.setItem('alEbadStudents', JSON.stringify(students));
+        }
+        
+        function getStudentData(username) {
+            const students = getStudents();
+            const student = students.find(s => s.username === username);
+            return student ? student.data : null;
+        }
+        
+        function saveStudentData(username, data) {
+            const students = getStudents();
+            const index = students.findIndex(s => s.username === username);
+            if (index !== -1) {
+                students[index].data = data;
+                saveStudents(students);
+            }
+        }
+        
+        // Auth Functions
+        function switchTab(btn, type) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.getElementById(type + 'Form').classList.add('active');
+        }
+        
+        function studentRegister() {
+            const name = document.getElementById('registerName').value.trim();
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+            const errorEl = document.getElementById('registerError');
+            
+            if (!name || !username || !password || !confirm) {
+                errorEl.textContent = 'الرجاء تعبئة جميع الحقول!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            if (password !== confirm) {
+                errorEl.textContent = 'كلمتا المرور غير متطابقتين!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            const students = getStudents();
+            if (students.find(s => s.username === username)) {
+                errorEl.textContent = 'اسم المستخدم مستخدم بالفعل!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            const newStudent = {
+                username: username,
+                password: btoa(password),
+                data: {
+                    name: name,
+                    joinDate: new Date().toLocaleDateString('ar-SA'),
+                    completedLessons: [],
+                    completedQuizzes: [],
+                    completedGames: [],
+                    totalScore: 0,
+                    achievements: [],
+                    quizzes: []
+                }
+            };
+            
+            students.push(newStudent);
+            saveStudents(students);
+            
+            currentStudent = newStudent.data;
+            currentStudent.username = username;
+            
+            showStudentDashboard();
+            showToast('تم إنشاء حسابك بنجاح! مرحباً بك ' + name, 'success');
+        }
+        
+        function studentLogin() {
+            const username = document.getElementById('studentUsername').value.trim();
+            const password = document.getElementById('studentPassword').value;
+            const errorEl = document.getElementById('loginError');
+            
+            const students = getStudents();
+            const student = students.find(s => s.username === username && s.password === btoa(password));
+            
+            if (!student) {
+                errorEl.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            currentStudent = student.data;
+            currentStudent.username = username;
+            
+            showStudentDashboard();
+            showToast('مرحباً بعودتك ' + currentStudent.name + '!', 'success');
+        }
+        
+        function studentLogout() {
+            currentStudent = null;
+            document.getElementById('studentDashboard').style.display = 'none';
+            document.getElementById('studentAuthSection').style.display = 'block';
+            document.getElementById('studentUsername').value = '';
+            document.getElementById('studentPassword').value = '';
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('lastSync').style.display = 'none';
+            showToast('تم تسجيل خروجك بنجاح', 'success');
+        }
+        
+        function showStudentDashboard() {
+            document.getElementById('studentAuthSection').style.display = 'none';
+            document.getElementById('studentDashboard').style.display = 'block';
+            
+            document.getElementById('studentName').textContent = 'مرحباً، ' + currentStudent.name;
+            document.getElementById('studentJoin').textContent = 'تاريخ التسجيل: ' + currentStudent.joinDate;
+            
+            // Show last sync time if available
+            const lastSync = localStorage.getItem('alEbadLastSync_' + currentStudent.username);
+            if (lastSync) {
+                document.getElementById('lastSync').style.display = 'block';
+                document.getElementById('syncTime').textContent = new Date(parseInt(lastSync)).toLocaleString('ar-SA');
+            }
+            
+            updateStudentStats();
+        }
+        
+        function updateStudentStats() {
+            if (!currentStudent) return;
+            
+            document.getElementById('completedLessons').textContent = currentStudent.completedLessons.length;
+            document.getElementById('totalScore').textContent = currentStudent.totalScore;
+            
+            const achievements = ACHIEVEMENTS.filter(a => currentStudent.achievements.includes(a.id));
+            document.getElementById('achievementsCount').textContent = achievements.length;
+            document.getElementById('quizzesCount').textContent = currentStudent.completedQuizzes ? currentStudent.completedQuizzes.length : 0;
+            
+            saveStudentData(currentStudent.username, currentStudent);
+            
+            // Update sync time display
+            const lastSync = localStorage.getItem('alEbadLastSync_' + currentStudent.username);
+            if (lastSync) {
+                document.getElementById('lastSync').style.display = 'block';
+                document.getElementById('syncTime').textContent = new Date(parseInt(lastSync)).toLocaleString('ar-SA');
+            }
+        }
+        
+        // Cloud Sync Functions
+        function showCloudStatus(message, type) {
+            const status = document.getElementById('cloudStatus');
+            status.style.display = 'block';
+            status.style.padding = '12px';
+            status.style.borderRadius = '8px';
+            status.style.marginTop = '15px';
+            
+            if (type === 'success') {
+                status.style.background = 'rgba(16, 185, 129, 0.1)';
+                status.style.border = '2px solid var(--success)';
+                status.style.color = 'var(--success)';
+            } else if (type === 'error') {
+                status.style.background = 'rgba(239, 68, 68, 0.1)';
+                status.style.border = '2px solid var(--danger)';
+                status.style.color = 'var(--danger)';
+            } else {
+                status.style.background = 'rgba(59, 130, 246, 0.1)';
+                status.style.border = '2px solid var(--info)';
+                status.style.color = 'var(--info)';
+            }
+            
+            status.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle') + '"></i> ' + message;
+            
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 5000);
+        }
+        
+        function exportProgress() {
+            if (!currentStudent) {
+                showCloudStatus('الرجاء تسجيل الدخول أولاً!', 'error');
+                return;
+            }
+            
+            const exportData = {
+                username: currentStudent.username,
+                name: currentStudent.name,
+                joinDate: currentStudent.joinDate,
+                completedLessons: currentStudent.completedLessons,
+                totalScore: currentStudent.totalScore,
+                achievements: currentStudent.achievements,
+                completedQuizzes: currentStudent.completedQuizzes || [],
+                completedGames: currentStudent.completedGames || [],
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = ' прогресс_' + currentStudent.username + '_' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showCloudStatus('تم تصدير تقدمك بنجاح!', 'success');
+        }
+        
+        function importProgress(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.username || !data.name) {
+                        throw new Error('ملف غير صالح');
+                    }
+                    
+                    if (!confirm('سيتم استبدال تقدمك الحالي بالبيانات المستوردة. هل تريد المتابعة؟')) {
+                        return;
+                    }
+                    
+                    // Update current student data
+                    currentStudent.name = data.name;
+                    currentStudent.completedLessons = data.completedLessons || [];
+                    currentStudent.totalScore = data.totalScore || 0;
+                    currentStudent.achievements = data.achievements || [];
+                    currentStudent.completedQuizzes = data.completedQuizzes || [];
+                    currentStudent.completedGames = data.completedGames || [];
+                    
+                    saveStudentData(currentStudent.username, currentStudent);
+                    updateStudentStats();
+                    
+                    showCloudStatus('تم استيراد تقدمك بنجاح!', 'success');
+                } catch (err) {
+                    showCloudStatus('حدث خطأ في قراءة الملف: ' + err.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        
+        function saveToCloud() {
+            if (!currentStudent) {
+                showCloudStatus('الرجاء تسجيل الدخول أولاً!', 'error');
+                return;
+            }
+            
+            showCloudStatus('جاري الحفظ على السحابة...', 'info');
+            
+            const cloudData = {
+                username: currentStudent.username,
+                name: currentStudent.name,
+                joinDate: currentStudent.joinDate,
+                completedLessons: currentStudent.completedLessons,
+                totalScore: currentStudent.totalScore,
+                achievements: currentStudent.achievements,
+                completedQuizzes: currentStudent.completedQuizzes || [],
+                completedGames: currentStudent.completedGames || [],
+                lastUpdated: new Date().toISOString()
+            };
+            
+            // Get user configuration
+            const config = getCloudConfig();
+            
+            // Save to localStorage first
+            localStorage.setItem('alEbadCloudBackup_' + currentStudent.username, JSON.stringify(cloudData));
+            localStorage.setItem('alEbadLastSync_' + currentStudent.username, Date.now().toString());
+            
+            // If JSONBin configuration is set, try to save online
+            if (config.apiKey && config.binId) {
+                saveToJsonbin(cloudData, config.apiKey, config.binId);
+            } else {
+                // Update sync display
+                document.getElementById('lastSync').style.display = 'block';
+                document.getElementById('syncTime').textContent = 'الآن';
+                showCloudStatus('تم حفظ التقدم محلياً! اضبط إعدادات السحابة للمزامنة عبر الأجهزة.', 'info');
+            }
+        }
+        
+        function loadFromCloud() {
+            if (!currentStudent) {
+                showCloudStatus('الرجاء تسجيل الدخول أولاً!', 'error');
+                return;
+            }
+            
+            showCloudStatus('جاري استعادة البيانات...', 'info');
+            
+            const config = getCloudConfig();
+            const localBackup = localStorage.getItem('alEbadCloudBackup_' + currentStudent.username);
+            
+            // If JSONBin is configured, try to load from cloud first
+            if (config.apiKey && config.binId) {
+                loadFromJsonbin(config.apiKey, config.binId, localBackup);
+            } else {
+                // Use local backup
+                if (!localBackup) {
+                    showCloudStatus('لا توجد نسخة محفوظة', 'error');
+                    return;
+                }
+                
+                try {
+                    const data = JSON.parse(localBackup);
+                    restoreStudentData(data);
+                    showCloudStatus('تم استعادة التقدم من الجهاز المحلي', 'success');
+                } catch (err) {
+                    showCloudStatus('حدث خطأ في استعادة البيانات', 'error');
+                }
+            }
+        }
+        
+        function getCloudConfig() {
+            return {
+                apiKey: localStorage.getItem('alEbadApiKey') || '',
+                binId: localStorage.getItem('alEbadBinId') || ''
+            };
+        }
+        
+        function setCloudConfig(apiKey, binId) {
+            localStorage.setItem('alEbadApiKey', apiKey);
+            localStorage.setItem('alEbadBinId', binId);
+        }
+        
+        async function saveToJsonbin(data, apiKey, binId) {
+            try {
+                // First, get the current record to check versioning
+                const getResponse = await fetch('https://api.jsonbin.io/v3/b/' + binId, {
+                    method: 'GET',
+                    headers: {
+                        'X-Master-Key': apiKey,
+                        'X-Bin-Versioning': 'true'
+                    }
+                });
+                
+                let etag = '';
+                if (getResponse.ok) {
+                    const getData = await getResponse.json();
+                    etag = getData.metadata.eTag;
+                }
+                
+                // Save/Update the bin
+                const response = await fetch('https://api.jsonbin.io/v3/b/' + binId, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': apiKey,
+                        'X-Bin-Versioning': 'true'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('lastSync').style.display = 'block';
+                    document.getElementById('syncTime').textContent = 'الآن';
+                    showCloudStatus('تم الحفظ على السحابة بنجاح! (jsonbin.io)', 'success');
+                } else {
+                    throw new Error('فشل الحفظ على السحابة');
+                }
+            } catch (error) {
+                console.error('Cloud save error:', error);
+                document.getElementById('lastSync').style.display = 'block';
+                document.getElementById('syncTime').textContent = 'محلي فقط';
+                showCloudStatus('تم الحفظ محلياً. للسحابة: احصل على API key من jsonbin.io', 'info');
+            }
+        }
+        
+        async function loadFromJsonbin(apiKey, binId, localBackup) {
+            try {
+                const response = await fetch('https://api.jsonbin.io/v3/b/' + binId, {
+                    method: 'GET',
+                    headers: {
+                        'X-Master-Key': apiKey
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const cloudData = data.record;
+                    
+                    if (!confirm('Found cloud data. Replace local data with cloud data?')) {
+                        return;
+                    }
+                    
+                    restoreStudentData(cloudData);
+                    localStorage.setItem('alEbadCloudBackup_' + currentStudent.username, JSON.stringify(cloudData));
+                    localStorage.setItem('alEbadLastSync_' + currentStudent.username, Date.now().toString());
+                    
+                    document.getElementById('lastSync').style.display = 'block';
+                    document.getElementById('syncTime').textContent = 'الآن';
+                    showCloudStatus('تم استعادة البيانات من السحابة!', 'success');
+                } else {
+                    // Fallback to local
+                    if (localBackup) {
+                        const data = JSON.parse(localBackup);
+                        restoreStudentData(data);
+                        showCloudStatus('تم استعادة البيانات من الجهاز المحلي', 'success');
+                    } else {
+                        showCloudStatus('لا توجد بيانات في السحابة أو الجهاز', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Cloud load error:', error);
+                if (localBackup) {
+                    const data = JSON.parse(localBackup);
+                    restoreStudentData(data);
+                    showCloudStatus('تم استعادة البيانات من الجهاز المحلي', 'info');
+                } else {
+                    showCloudStatus('تعذر الاتصال بالسحابة', 'error');
+                }
+            }
+        }
+        
+        function restoreStudentData(data) {
+            if (!confirm('سيتم استبدال تقدمك الحالي بالبيانات المستوردة. هل تريد المتابعة؟')) {
+                return;
+            }
+            
+            currentStudent.name = data.name;
+            currentStudent.completedLessons = data.completedLessons || [];
+            currentStudent.totalScore = data.totalScore || 0;
+            currentStudent.achievements = data.achievements || [];
+            currentStudent.completedQuizzes = data.completedQuizzes || [];
+            currentStudent.completedGames = data.completedGames || [];
+            
+            saveStudentData(currentStudent.username, currentStudent);
+            updateStudentStats();
+        }
+        
+        // Cloud Settings Modal
+        function showCloudSettings() {
+            const config = getCloudConfig();
+            document.getElementById('cloudSettingsModal').classList.add('active');
+            document.getElementById('apiKeyInput').value = config.apiKey;
+            document.getElementById('binIdInput').value = config.binId;
+        }
+        
+        function saveCloudSettings() {
+            const apiKey = document.getElementById('apiKeyInput').value.trim();
+            const binId = document.getElementById('binIdInput').value.trim();
+            
+            if (!apiKey || !binId) {
+                alert('الرجاء إدخال جميع البيانات المطلوبة');
+                return;
+            }
+            
+            setCloudConfig(apiKey, binId);
+            document.getElementById('cloudSettingsModal').classList.remove('active');
+            showCloudStatus('تم حفظ إعدادات السحابة!', 'success');
+        }
+        
+        function testCloudConnection() {
+            const config = getCloudConfig();
+            if (!config.apiKey || !config.binId) {
+                alert('الرجاء إدخال API Key و Bin ID أولاً');
+                return;
+            }
+            
+            showCloudStatus('جاري اختبار الاتصال...', 'info');
+            
+            fetch('https://api.jsonbin.io/v3/b/' + config.binId, {
+                method: 'GET',
+                headers: {
+                    'X-Master-Key': config.apiKey
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    showCloudStatus('اتصال ناجح! يمكنك الآن المزامنة.', 'success');
+                } else {
+                    throw new Error('فشل الاتصال');
+                }
+            })
+            .catch(error => {
+                showCloudStatus('فشل الاتصال. تأكد من صحة البيانات.', 'error');
+            });
+        }
+        
+        // Navigation Functions
+        function enterStudentMode() {
+            currentMode = 'student';
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('appHeader').classList.add('active');
+            document.getElementById('appContainer').classList.add('active');
+            document.getElementById('teacherTools').style.display = 'none';
+            renderChapters();
+            showChaptersView();
+        }
+        
+        function openTeacherLogin() {
+            document.getElementById('teacherLoginModal').classList.add('active');
+            document.getElementById('teacherPassword').value = '';
+            document.getElementById('teacherError').classList.remove('show');
+        }
+        
+        function closeTeacherLogin() {
+            document.getElementById('teacherLoginModal').classList.remove('active');
+        }
+        
+        function verifyTeacherLogin() {
+            const password = document.getElementById('teacherPassword').value;
+            if (password === '1234') {
+                isTeacher = true;
+                currentMode = 'teacher';
+                closeTeacherLogin();
+                document.getElementById('welcomeScreen').classList.remove('active');
+                document.getElementById('appHeader').classList.add('active');
+                document.getElementById('appContainer').classList.add('active');
+                document.getElementById('teacherTools').style.display = 'block';
+                renderChapters();
+                showChaptersView();
+                showToast('مرحباً بك في وضع المعلم!', 'success');
+            } else {
+                document.getElementById('teacherError').classList.add('show');
+            }
+        }
+        
+        function showWelcome() {
+            document.getElementById('welcomeScreen').classList.add('active');
+            document.getElementById('appHeader').classList.remove('active');
+            document.getElementById('appContainer').classList.remove('active');
+        }
+        
+        function goHome() {
+            renderChapters();
+            showChaptersView();
+        }
+        
+        // Rendering Functions
+        function renderChapters() {
+            const container = document.getElementById('chaptersList');
+            container.innerHTML = bookData.chapters.map((chapter, index) => {
+                const completedCount = currentStudent ? 
+                    chapter.lessons.filter(l => currentStudent.completedLessons.includes(l.id)).length : 0;
+                return `<div class="chapter-card" onclick="selectChapter(${index})">
+                    <div class="chapter-title">${chapter.title}</div>
+                    <div class="chapter-count">${chapter.lessons.length} درس${completedCount > 0 ? ' - ' + completedCount + ' مكتمل' : ''}</div>
+                </div>`;
+            }).join('');
+        }
+        
+        function selectChapter(index) {
+            currentChapterIndex = index;
+            const chapter = bookData.chapters[index];
+            const container = document.getElementById('mainContent');
+            
+            container.innerHTML = `
+                <h2 style="margin-bottom: 30px; color: var(--primary);">${chapter.title}</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                    ${chapter.lessons.map(lesson => {
+                        const isCompleted = currentStudent && currentStudent.completedLessons.includes(lesson.id);
+                        return `<div class="card" style="cursor: pointer;" onclick="viewLesson(${lesson.id})">
+                            <h3 style="margin-bottom: 10px;">${lesson.title}</h3>
+                            <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 15px;">
+                                <i class="fas fa-book"></i> درس تفاعلي
+                            </p>
+                            ${lesson.quiz ? '<span style="display: inline-block; padding: 3px 10px; background: rgba(59, 130, 246, 0.1); color: var(--info); border-radius: 15px; font-size: 0.8rem; margin-left: 5px;"><i class="fas fa-clipboard-list"></i> اختبار</span>' : ''}
+                            ${lesson.game ? '<span style="display: inline-block; padding: 3px 10px; background: rgba(16, 185, 129, 0.1); color: var(--success); border-radius: 15px; font-size: 0.8rem;"><i class="fas fa-gamepad"></i> لعبة</span>' : ''}
+                            <span style="display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; ${isCompleted ? 'background: rgba(16, 185, 129, 0.1); color: var(--success);' : 'background: var(--bg); color: #6b7280;'}">
+                                ${isCompleted ? '<i class="fas fa-check-circle"></i> مكتمل' : 'غير مكتمل'}
+                            </span>
+                        </div>`;
+                    }).join('')}
+                </div>
+                ${chapter.quiz ? `
+                    <div class="card" style="cursor: pointer; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1)); border: 2px solid var(--info);" onclick="viewChapterQuiz(${index})">
+                        <h3 style="margin-bottom: 10px; color: var(--info);">
+                            <i class="fas fa-clipboard-list"></i> ${chapter.quiz.title}
+                        </h3>
+                        <p style="color: #6b7280; font-size: 0.9rem;">
+                            ${chapter.quiz.questions.length} أسئلة تفاعلية
+                        </p>
+                    </div>
+                ` : ''}
+                ${chapter.game ? `
+                    <div class="card" style="cursor: pointer; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border: 2px solid var(--success);" onclick="viewChapterGame(${index})">
+                        <h3 style="margin-bottom: 10px; color: var(--success);">
+                            <i class="fas fa-gamepad"></i> ${chapter.game.title}
+                        </h3>
+                        <p style="color: #6b7280; font-size: 0.9rem;">
+                            لعبة تعليمية تفاعلية
+                        </p>
+                    </div>
+                ` : ''}
+            `;
+        }
+        
+        function viewLesson(lessonId) {
+            let lesson = null;
+            let chapterTitle = '';
+            
+            for (const chapter of bookData.chapters) {
+                const found = chapter.lessons.find(l => l.id === lessonId);
+                if (found) {
+                    lesson = found;
+                    chapterTitle = chapter.title;
+                    break;
+                }
+            }
+            
+            if (!lesson) return;
+            
+            const isCompleted = currentStudent && currentStudent.completedLessons.includes(lessonId);
+            
+            const container = document.getElementById('mainContent');
+            
+            // Build images and videos HTML to be inserted within content
+            let mediaHTML = '';
+            if (lesson.images && lesson.images.length > 0) {
+                mediaHTML += lesson.images.map(img => `
+                    <figure style="margin: 20px 0; text-align: center;">
+                        <img src="${img.src}" alt="${img.caption || 'صورة الدرس'}" style="max-width: 100%; max-height: 400px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        ${img.caption ? `<figcaption style="color: #6b7280; font-size: 0.9rem; margin-top: 10px;">${img.caption}</figcaption>` : ''}
+                    </figure>
+                `).join('');
+            }
+            
+            if (lesson.videos && lesson.videos.length > 0) {
+                mediaHTML += lesson.videos.map(vid => `
+                    <figure style="margin: 20px 0;">
+                        <video controls style="width: 100%; max-height: 400px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <source src="${vid.src}" type="video/mp4">
+                            متصفحك لا يدعم عرض الفيديو
+                        </video>
+                        ${vid.caption ? `<figcaption style="color: #6b7280; font-size: 0.9rem; margin-top: 10px; text-align: center;">${vid.caption}</figcaption>` : ''}
+                    </figure>
+                `).join('');
+            }
+            
+            container.innerHTML = `
+                <div style="margin-bottom: 30px;">
+                    <p style="color: #6b7280; margin-bottom: 5px;">${chapterTitle}</p>
+                    <h2 style="color: var(--primary); font-size: 2rem;">${lesson.title}</h2>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.03), rgba(124, 58, 237, 0.03));">
+                    <div class="lesson-content" style="line-height: 2.2; font-size: 1.1rem;">
+                        ${lesson.content}
+                        
+                        <!-- Media embedded within content -->
+                        ${mediaHTML}
+                    </div>
+                </div>
+                
+                ${lesson.quiz ? `
+                    <div class="quiz-container">
+                        <h3 style="color: var(--info); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-clipboard-list"></i> اختبار الدرس
+                        </h3>
+                        <button class="btn btn-info" onclick="startQuiz('${lesson.quiz.id}')" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-play"></i>
+                            بدء الاختبار
+                        </button>
+                    </div>
+                ` : ''}
+                
+                ${lesson.game ? `
+                    <div class="game-container">
+                        <h3 class="game-title">
+                            <i class="fas fa-gamepad"></i> ${lesson.game.title}
+                        </h3>
+                        <button class="btn btn-success" onclick="startGame('${lesson.game.id}')" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-play"></i>
+                            بدء اللعبة
+                        </button>
+                    </div>
+                ` : ''}
+                
+                ${currentMode === 'student' && !isCompleted ? `
+                    <button class="btn btn-success" onclick="completeLesson(${lessonId})" style="width: 100%; justify-content: center; margin-top: 20px;">
+                        <i class="fas fa-check"></i>
+                        إكمال الدرس والحصول على النقاط
+                    </button>
+                ` : ''}
+                
+                ${isCompleted ? `
+                    <div style="text-align: center; padding: 20px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; margin-top: 20px; color: var(--success);">
+                        <i class="fas fa-check-circle"></i>
+                        تم إكمال هذا الدرس مسبقاً
+                    </div>
+                ` : ''}
+                
+                <!-- Comments Section -->
+                <div class="comments-section">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">
+                        <i class="fas fa-comments"></i>
+                        التعليقات
+                    </h3>
+                    
+                    <div id="commentsList">
+                        ${lesson.comments && lesson.comments.length > 0 ? lesson.comments.map(comment => `
+                            <div class="comment">
+                                <div class="comment-header">
+                                    <div class="comment-avatar">${comment.author.charAt(0)}</div>
+                                    <div>
+                                        <div class="comment-author">${comment.author}</div>
+                                        <div class="comment-date">${comment.date}</div>
+                                    </div>
+                                </div>
+                                <div class="comment-body">${comment.text}</div>
+                            </div>
+                        `).join('') : '<p style="color: #6b7280; text-align: center;">لا توجد تعليقات حتى الآن</p>'}
+                    </div>
+                    
+                    ${currentStudent ? `
+                        <div class="comment-form">
+                            <input type="text" class="form-input" id="newComment" placeholder="أكتب تعليقك...">
+                            <button class="btn btn-primary" onclick="addComment(${lessonId})">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    ` : '<p style="color: #6b7280; text-align: center; margin-top: 15px;">سجل الدخول لإضافة تعليق</p>'}
+                </div>
+            `;
+        }
+        
+        function completeLesson(lessonId) {
+            if (!currentStudent) {
+                showToast('الرجاء تسجيل الدخول أولاً!', 'error');
+                return;
+            }
+            
+            if (!currentStudent.completedLessons.includes(lessonId)) {
+                currentStudent.completedLessons.push(lessonId);
+                currentStudent.totalScore += 10;
+                updateStudentStats();
+                checkAchievements();
+                
+                showToast('ممتاز! +10 نقاط', 'success');
+                viewLesson(lessonId);
+            }
+        }
+        
+        function checkAchievements() {
+            const totalLessons = bookData.chapters.reduce((sum, ch) => sum + ch.lessons.length, 0);
+            
+            if (currentStudent.completedLessons.length >= 1 && !currentStudent.achievements.includes('first_lesson')) {
+                currentStudent.achievements.push('first_lesson');
+                showToast('إنجاز جديد! الخطوة الأولى', 'success');
+            }
+            
+            if (currentStudent.completedLessons.length >= 5 && !currentStudent.achievements.includes('active_learner')) {
+                currentStudent.achievements.push('active_learner');
+                showToast('إنجاز جديد! متعلم نشط', 'success');
+            }
+            
+            if (currentStudent.completedQuizzes && currentStudent.completedQuizzes.length >= 3 && !currentStudent.achievements.includes('quiz_master')) {
+                currentStudent.achievements.push('quiz_master');
+                showToast('إنجاز جديد! أستاذ الاختبارات', 'success');
+            }
+            
+            if (currentStudent.completedGames && currentStudent.completedGames.length >= 3 && !currentStudent.achievements.includes('game_champion')) {
+                currentStudent.achievements.push('game_champion');
+                showToast('إنجاز جديد! بطل الألعاب', 'success');
+            }
+            
+            updateStudentStats();
+        }
+        
+        function showChaptersView() {
+            const container = document.getElementById('mainContent');
+            const totalLessons = bookData.chapters.reduce((sum, ch) => sum + ch.lessons.length, 0);
+            const totalQuizzes = bookData.chapters.filter(ch => ch.quiz).length + bookData.chapters.reduce((sum, ch) => sum + ch.lessons.filter(l => l.quiz).length, 0);
+            const totalGames = bookData.chapters.filter(ch => ch.game).length + bookData.chapters.reduce((sum, ch) => sum + ch.lessons.filter(l => l.game).length, 0);
+            
+            container.innerHTML = `
+                <h2 style="margin-bottom: 30px; color: var(--primary);">مرحباً بك في منصة الإبداع التعليمية</h2>
+                <p style="margin-bottom: 30px; line-height: 2;">اختر فصلاً من القائمة الجانبية لبدء التعلم والاستمتاع بالمحتوى التفاعلي.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${bookData.chapters.length}</div>
+                        <div class="stat-label">فصول دراسية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalLessons}</div>
+                        <div class="stat-label">درس تفاعلي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalQuizzes}</div>
+                        <div class="stat-label">اختبار تفاعلي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalGames}</div>
+                        <div class="stat-label">لعبة تعليمية</div>
+                    </div>
+                </div>
+                
+                ${isTeacher ? `
+                    <div class="teacher-tools">
+                        <h4 class="teacher-tools-title">
+                            <i class="fas fa-magic"></i>
+                            أدوات إنشاء المحتوى التفاعلي
+                        </h4>
+                        <p style="color: #6b7280; margin-bottom: 15px;">إضافة محتوى تفاعلي سهل وسريع</p>
+                        <button class="tool-btn" onclick="openLessonEditor()">
+                            <i class="fas fa-plus-circle"></i>
+                            إنشاء درس جديد
+                        </button>
+                        <button class="tool-btn" onclick="openQuizEditor()">
+                            <i class="fas fa-clipboard-check"></i>
+                            إنشاء اختبار
+                        </button>
+                        <button class="tool-btn" onclick="openGameEditor()">
+                            <i class="fas fa-gamepad"></i>
+                            إنشاء لعبة
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+        
+        // Quiz Functions
+        function viewChapterQuiz(index) {
+            const chapter = bookData.chapters[index];
+            if (!chapter.quiz) return;
+            
+            startQuiz(chapter.quiz.id);
+        }
+        
+        function startQuiz(quizId) {
+            // Find quiz in chapters or lessons
+            let quiz = null;
+            for (const chapter of bookData.chapters) {
+                if (chapter.quiz && chapter.quiz.id === quizId) {
+                    quiz = chapter.quiz;
+                    break;
+                }
+                for (const lesson of chapter.lessons) {
+                    if (lesson.quiz && lesson.quiz.id === quizId) {
+                        quiz = lesson.quiz;
+                        break;
+                    }
+                }
+            }
+            
+            if (!quiz) return;
+            
+            let currentQuestion = 0;
+            let score = 0;
+            
+            const container = document.getElementById('mainContent');
+            
+            function showQuestion() {
+                const q = quiz.questions[currentQuestion];
+                
+                let optionsHTML = '';
+                
+                if (q.type === 'multiple') {
+                    optionsHTML = q.options.map((opt, idx) => `
+                        <div class="quiz-option" onclick="selectQuizOption(this, ${idx})" data-index="${idx}">
+                            ${opt}
+                        </div>
+                    `).join('');
+                } else if (q.type === 'truefalse') {
+                    optionsHTML = `
+                        <div class="true-false-options">
+                            <div class="tf-option true" onclick="selectQuizOption(this, true)">صح</div>
+                            <div class="tf-option false" onclick="selectQuizOption(this, false)">خطأ</div>
+                        </div>
+                    `;
+                } else if (q.type === 'fill') {
+                    optionsHTML = `
+                        <div class="form-group">
+                            <label class="form-label">أجب عن السؤال:</label>
+                            <p style="margin-bottom: 15px;">${q.text}</p>
+                            <input type="text" class="form-input" id="fillAnswer" placeholder="أدخل إجابتك">
+                        </div>
+                    `;
+                }
+                
+                container.innerHTML = `
+                    <div class="quiz-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="color: var(--info);">
+                                <i class="fas fa-clipboard-list"></i> ${quiz.title}
+                            </h3>
+                            <div class="score-display">
+                                <i class="fas fa-star"></i>
+                                <span>${score}</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px; color: #6b7280;">
+                            السؤال ${currentQuestion + 1} من ${quiz.questions.length}
+                        </div>
+                        
+                        <div class="quiz-question">${q.text}</div>
+                        
+                        ${optionsHTML}
+                        
+                        <div id="quizFeedback" style="margin-top: 20px;"></div>
+                        
+                        <button class="btn btn-info" onclick="submitQuizAnswer()" id="quizSubmitBtn" style="width: 100%; justify-content: center; margin-top: 20px;">
+                            <i class="fas fa-check"></i>
+                            تأكيد الإجابة
+                        </button>
+                        
+                        <button class="btn btn-primary" onclick="nextQuizQuestion()" id="quizNextBtn" style="width: 100%; justify-content: center; margin-top: 20px; display: none;">
+                            <i class="fas fa-arrow-left"></i>
+                            السؤال التالي
+                        </button>
+                    </div>
+                `;
+            }
+            
+            showQuestion();
+            
+            window.submitQuizAnswer = function() {
+                const q = quiz.questions[currentQuestion];
+                let correct = false;
+                
+                if (q.type === 'multiple') {
+                    const selected = document.querySelector('.quiz-option.selected');
+                    if (selected) {
+                        const selectedIndex = parseInt(selected.dataset.index);
+                        correct = selectedIndex === q.correctAnswer;
+                        if (correct) {
+                            selected.classList.add('correct');
+                        } else {
+                            selected.classList.add('wrong');
+                            document.querySelectorAll('.quiz-option')[q.correctAnswer].classList.add('correct');
+                        }
+                    }
+                } else if (q.type === 'truefalse') {
+                    const selected = document.querySelector('.tf-option.selected');
+                    if (selected) {
+                        correct = (selected.classList.contains('true') === q.correctAnswer);
+                        if (correct) {
+                            selected.classList.add('selected');
+                        } else {
+                            selected.classList.add('wrong');
+                            document.querySelector('.tf-option.true').classList.add('correct');
+                        }
+                    }
+                } else if (q.type === 'fill') {
+                    const answer = document.getElementById('fillAnswer').value.trim().toLowerCase();
+                    correct = answer === q.correctAnswer.toLowerCase();
+                }
+                
+                const feedback = document.getElementById('quizFeedback');
+                const submitBtn = document.getElementById('quizSubmitBtn');
+                const nextBtn = document.getElementById('quizNextBtn');
+                
+                if (correct) {
+                    score += 10;
+                    feedback.innerHTML = `
+                        <div style="padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; color: var(--success); text-align: center;">
+                            <i class="fas fa-check-circle"></i>
+                            إجابة صحيحة! +10 نقاط
+                        </div>
+                    `;
+                    document.querySelector('.score-display span').textContent = score;
+                } else {
+                    feedback.innerHTML = `
+                        <div style="padding: 15px; background: rgba(239, 68, 68, 0.1); border-radius: 10px; color: var(--danger); text-align: center;">
+                            <i class="fas fa-times-circle"></i>
+                            إجابة خاطئة
+                            ${q.type === 'fill' ? '<br><strong>الإجابة الصحيحة: ' + q.correctAnswer + '</strong>' : ''}
+                        </div>
+                    `;
+                }
+                
+                submitBtn.style.display = 'none';
+                
+                if (currentQuestion < quiz.questions.length - 1) {
+                    nextBtn.style.display = 'flex';
+                } else {
+                    nextBtn.textContent = 'إنهاء الاختبار';
+                    nextBtn.onclick = function() {
+                        finishQuiz(quiz.id, score);
+                    };
+                    nextBtn.style.display = 'flex';
+                }
+            };
+            
+            window.nextQuizQuestion = function() {
+                currentQuestion++;
+                showQuestion();
+            };
+            
+            window.selectQuizOption = function(el, index) {
+                if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+                
+                document.querySelectorAll('.quiz-option, .tf-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                el.classList.add('selected');
+            };
+        }
+        
+        function finishQuiz(quizId, score) {
+            if (currentStudent) {
+                if (!currentStudent.completedQuizzes) currentStudent.completedQuizzes = [];
+                if (!currentStudent.completedQuizzes.includes(quizId)) {
+                    currentStudent.completedQuizzes.push(quizId);
+                    currentStudent.totalScore += score;
+                    updateStudentStats();
+                    checkAchievements();
+                }
+            }
+            
+            showToast('انتهى الاختبار! مجموعك: ' + score + ' نقطة', 'info');
+            
+            const container = document.getElementById('mainContent');
+            container.innerHTML = `
+                <div class="quiz-container" style="text-align: center;">
+                    <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--info), #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; margin: 0 auto 25px;">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2 style="margin-bottom: 20px; color: var(--primary);">ممتاز!</h2>
+                    <div class="score-display" style="font-size: 2rem; margin: 20px 0;">
+                        <i class="fas fa-star"></i>
+                        <span>${score}</span>
+                        نقطة
+                    </div>
+                    <button class="btn btn-primary" onclick="goHome()" style="width: 100%; justify-content: center; margin-top: 20px;">
+                        <i class="fas fa-home"></i>
+                        العودة للرئيسية
+                    </button>
+                </div>
+            `;
+        }
+        
+        // Game Functions
+        function viewChapterGame(index) {
+            const chapter = bookData.chapters[index];
+            if (!chapter.game) return;
+            
+            startGame(chapter.game.id);
+        }
+        
+        function startGame(gameId) {
+            // Find game
+            let game = null;
+            for (const chapter of bookData.chapters) {
+                if (chapter.game && chapter.game.id === gameId) {
+                    game = chapter.game;
+                    break;
+                }
+                for (const lesson of chapter.lessons) {
+                    if (lesson.game && lesson.game.id === gameId) {
+                        game = lesson.game;
+                        break;
+                    }
+                }
+            }
+            
+            if (!game) return;
+            
+            const container = document.getElementById('mainContent');
+            
+            if (game.type === 'matching') {
+                startMatchingGame(game);
+            } else if (game.type === 'ordering') {
+                startOrderingGame(game);
+            }
+        }
+        
+        function startMatchingGame(game) {
+            let selectedLeft = null;
+            let selectedRight = null;
+            let matchedPairs = [];
+            let score = 0;
+            
+            // Shuffle arrays
+            const leftItems = [...game.items];
+            const rightItems = [...game.items].sort(() => Math.random() - 0.5);
+            
+            const container = document.getElementById('mainContent');
+            
+            container.innerHTML = `
+                <div class="game-container">
+                    <h3 class="game-title">
+                        <i class="fas fa-random"></i>
+                        ${game.title}
+                    </h3>
+                    <p style="color: #6b7280; margin-bottom: 15px;">قم بمطابقة العناصر مع تعريفاتها</p>
+                    
+                    <div class="score-display" style="margin: 15px auto;">
+                        <i class="fas fa-star"></i>
+                        <span>${score}</span>
+                    </div>
+                    
+                    <div class="matching-game" id="matchingGrid">
+                        ${leftItems.map((item, idx) => `
+                            <div class="matching-item left-item" data-id="${item.id}" onclick="selectMatchingItem(this, 'left')" style="border-color: var(--primary);">
+                                ${item.text}
+                            </div>
+                            <div class="matching-item right-item" data-id="${rightItems[idx].id}" onclick="selectMatchingItem(this, 'right')" style="border-color: var(--success);">
+                                ${rightItems[idx].text}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="matchResult" class="match-result"></div>
+                    
+                    <button class="btn btn-success" onclick="checkMatching()" style="width: 100%; justify-content: center; margin-top: 15px;">
+                        <i class="fas fa-check"></i>
+                        التحقق من المطابقة
+                    </button>
+                </div>
+            `;
+            
+            window.selectMatchingItem = function(el, side) {
+                if (el.classList.contains('matched')) return;
+                
+                if (side === 'left') {
+                    document.querySelectorAll('.left-item').forEach(i => i.classList.remove('selected'));
+                    selectedLeft = el;
+                } else {
+                    document.querySelectorAll('.right-item').forEach(i => i.classList.remove('selected'));
+                    selectedRight = el;
+                }
+                
+                el.classList.add('selected');
+            };
+            
+            window.checkMatching = function() {
+                if (!selectedLeft || !selectedRight) {
+                    showToast('الرجاء اختيار عنصرين للمطابقة', 'error');
+                    return;
+                }
+                
+                const leftId = selectedLeft.dataset.id;
+                const rightId = selectedRight.dataset.id;
+                
+                if (leftId === rightId) {
+                    selectedLeft.classList.add('matched');
+                    selectedRight.classList.add('matched');
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    score += 10;
+                    document.querySelector('.score-display span').textContent = score;
+                    
+                    matchedPairs.push(leftId);
+                    
+                    const result = document.getElementById('matchResult');
+                    result.className = 'match-result success';
+                    result.innerHTML = '<i class="fas fa-check"></i> مطابقة صحيحة! +10 نقاط';
+                    
+                    if (matchedPairs.length === leftItems.length) {
+                        showToast('ممتاز! أكملت اللعبة!', 'success');
+                        if (currentStudent) {
+                            if (!currentStudent.completedGames) currentStudent.completedGames = [];
+                            if (!currentStudent.completedGames.includes(game.id)) {
+                                currentStudent.completedGames.push(game.id);
+                                currentStudent.totalScore += score;
+                                updateStudentStats();
+                                checkAchievements();
+                            }
+                        }
+                    }
+                } else {
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    
+                    const result = document.getElementById('matchResult');
+                    result.className = 'match-result fail';
+                    result.innerHTML = '<i class="fas fa-times"></i> خطأ! حاول مرة أخرى';
+                    
+                    setTimeout(() => {
+                        result.className = 'match-result';
+                        result.innerHTML = '';
+                    }, 1500);
+                }
+                
+                selectedLeft = null;
+                selectedRight = null;
+            };
+        }
+        
+        function startOrderingGame(game) {
+            let score = 0;
+            const items = [...game.items];
+            const shuffledItems = [...items].sort(() => Math.random() - 0.5);
+            
+            const container = document.getElementById('mainContent');
+            
+            container.innerHTML = `
+                <div class="game-container">
+                    <h3 class="game-title">
+                        <i class="fas fa-list-ol"></i>
+                        ${game.title}
+                    </h3>
+                    <p style="color: #6b7280; margin-bottom: 15px;">رتب العناصر بالترتيب الصحيح</p>
+                    
+                    <div class="score-display" style="margin: 15px auto;">
+                        <i class="fas fa-star"></i>
+                        <span>${score}</span>
+                    </div>
+                    
+                    <div class="ordering-game" id="orderingList">
+                        ${shuffledItems.map((item, idx) => `
+                            <div class="ordering-item" draggable="true" data-index="${idx}" data-text="${item.text}">
+                                <span style="background: var(--accent); color: white; padding: 5px 10px; border-radius: 50%; font-size: 0.9rem;">${idx + 1}</span>
+                                ${item.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="orderResult" class="match-result"></div>
+                    
+                    <button class="btn btn-success" onclick="checkOrdering('${game.id}')" style="width: 100%; justify-content: center; margin-top: 15px;">
+                        <i class="fas fa-check"></i>
+                        التحقق من الترتيب
+                    </button>
+                </div>
+            `;
+            
+            // Enable drag and drop
+            const list = document.getElementById('orderingList');
+            const draggables = list.querySelectorAll('.ordering-item');
+            let dragSrcEl = null;
+            
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', function(e) {
+                    dragSrcEl = this;
+                    this.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+                
+                draggable.addEventListener('dragover', function(e) {
+                    if (e.preventDefault) e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    return false;
+                });
+                
+                draggable.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+                
+                draggable.addEventListener('drop', function(e) {
+                    if (e.stopPropagation) e.stopPropagation();
+                    
+                    if (dragSrcEl !== this) {
+                        const allItems = [...list.querySelectorAll('.ordering-item')];
+                        const srcIdx = allItems.indexOf(dragSrcEl);
+                        const targetIdx = allItems.indexOf(this);
+                        
+                        if (srcIdx < targetIdx) {
+                            this.parentNode.insertBefore(dragSrcEl, this.nextSibling);
+                        } else {
+                            this.parentNode.insertBefore(dragSrcEl, this);
+                        }
+                    }
+                    return false;
+                });
+            });
+            
+            window.checkOrdering = function(gameId) {
+                const currentOrder = [...list.querySelectorAll('.ordering-item')].map(el => el.dataset.text);
+                const correctOrder = items.map(i => i.text);
+                
+                let isCorrect = true;
+                for (let i = 0; i < correctOrder.length; i++) {
+                    if (currentOrder[i] !== correctOrder[i]) {
+                        isCorrect = false;
+                        break;
+                    }
+                }
+                
+                const result = document.getElementById('orderResult');
+                
+                if (isCorrect) {
+                    list.querySelectorAll('.ordering-item').forEach(item => {
+                        item.classList.add('correct-order');
+                    });
+                    result.className = 'match-result success';
+                    result.innerHTML = '<i class="fas fa-check"></i> ترتيب صحيح! +20 نقطة';
+                    score = 20;
+                    document.querySelector('.score-display span').textContent = score;
+                    
+                    if (currentStudent) {
+                        if (!currentStudent.completedGames) currentStudent.completedGames = [];
+                        if (!currentStudent.completedGames.includes(gameId)) {
+                            currentStudent.completedGames.push(gameId);
+                            currentStudent.totalScore += score;
+                            updateStudentStats();
+                            checkAchievements();
+                        }
+                    }
+                } else {
+                    list.querySelectorAll('.ordering-item').forEach(item => {
+                        item.classList.add('wrong-order');
+                    });
+                    result.className = 'match-result fail';
+                    result.innerHTML = '<i class="fas fa-times"></i> ترتيب خاطئ! حاول مرة أخرى';
+                    
+                    setTimeout(() => {
+                        list.querySelectorAll('.ordering-item').forEach(item => {
+                            item.classList.remove('wrong-order');
+                        });
+                        result.className = 'match-result';
+                        result.innerHTML = '';
+                    }, 1500);
+                }
+            };
+        }
+        
+        // Editor Functions
+        function openLessonEditor() {
+            document.getElementById('lessonEditorModal').classList.add('active');
+            document.getElementById('lessonTitle').value = '';
+            document.getElementById('lessonContent').innerHTML = '';
+            document.getElementById('imagePreview').innerHTML = '';
+            document.getElementById('videoPreview').innerHTML = '';
+            uploadedImages = [];
+            uploadedVideos = [];
+        }
+        
+        function closeLessonEditor() {
+            document.getElementById('lessonEditorModal').classList.remove('active');
+        }
+        
+        function formatText(command, value) {
+            if (value) {
+                document.execCommand(command, false, value);
+            } else {
+                document.execCommand(command, false, null);
+            }
+            document.getElementById('lessonContent').focus();
+        }
+        
+        function changeFontSize(size) {
+            document.execCommand('fontSize', false, size);
+            document.getElementById('lessonContent').focus();
+        }
+        
+        function changeTextColor(color) {
+            document.execCommand('foreColor', false, color);
+            document.getElementById('lessonContent').focus();
+        }
+        
+        function insertHeading() {
+            document.execCommand('formatBlock', false, '<h2>');
+        }
+        
+        function insertHR() {
+            document.execCommand('insertHorizontalRule', false, null);
+        }
+        
+        function insertQuote() {
+            document.execCommand('formatBlock', false, '<blockquote>');
+        }
+        
+        function insertTable() {
+            const rows = prompt('عدد الصفوف:', '3');
+            const cols = prompt('عدد الأعمدة:', '3');
+            if (rows && cols) {
+                let tableHTML = '<table><tbody>';
+                for (let i = 0; i < parseInt(rows); i++) {
+                    tableHTML += '<tr>';
+                    for (let j = 0; j < parseInt(cols); j++) {
+                        tableHTML += '<td>خلية</td>';
+                    }
+                    tableHTML += '</tr>';
+                }
+                tableHTML += '</tbody></table>';
+                document.execCommand('insertHTML', false, tableHTML);
+            }
+        }
+        
+        function insertLink() {
+            const url = prompt('أدخل رابط الموقع:', 'https://');
+            if (url) {
+                document.execCommand('createLink', false, url);
+            }
+        }
+        
+        function removeLink() {
+            document.execCommand('unlink', false, null);
+        }
+        
+        function insertEmoji() {
+            const emojis = ['😀', '😊', '🎓', '📚', '✏️', '💡', '⭐', '🎯', '🔥', '💪', '👍', '❤️', '🎉', '🏆', '🚀'];
+            const emoji = prompt('اختر إيموجي:\\n' + emojis.join(' '));
+            if (emoji && emojis.includes(emoji)) {
+                document.execCommand('insertText', false, emoji);
+            }
+        }
+        
+        function clearContent() {
+            if (confirm('هل أنت متأكد من مسح كل المحتوى؟')) {
+                document.getElementById('lessonContent').innerHTML = '';
+            }
+        }
+        
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages.push({
+                        src: e.target.result,
+                        caption: file.name
+                    });
+                    updateImagePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleImageUrl(url) {
+            if (url && url.match(/^https?:\\/\\/[^\\s]+$/i)) {
+                uploadedImages.push({
+                    src: url,
+                    caption: 'صورة من الرابط'
+                });
+                updateImagePreview();
+                document.getElementById('imageUrlInput').value = '';
+            } else {
+                showToast('الرجاء إدخال رابط صحيح!', 'error');
+            }
+        }
+        
+        function updateImagePreview() {
+            const container = document.getElementById('imagePreview');
+            container.innerHTML = uploadedImages.map((img, idx) => `
+                <div style=\"position: relative; padding: 10px; background: var(--bg); border-radius: 10px;\">
+                    <img src=\"${img.src}\" alt=\"${img.caption}\" style=\"width: 100%; height: 100px; object-fit: cover; border-radius: 8px;\">
+                    <button onclick=\"removeImage(${idx})\" style=\"position: absolute; top: 5px; left: 5px; background: var(--danger); color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer;\">
+                        <i class=\"fas fa-times\" style=\"font-size: 0.8rem;\"></i>
+                    </button>
+                    <p style=\"font-size: 0.8rem; margin-top: 5px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\">${img.caption}</p>
+                </div>
+            `).join('');
+        }
+        
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            updateImagePreview();
+        }
+        
+        function handleVideoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedVideos.push({
+                        src: e.target.result,
+                        caption: file.name,
+                        type: 'upload'
+                    });
+                    updateVideoPreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleVideoUrl(url) {
+            if (url && url.match(/^https?:\\/\\/[^\\s]+$/i)) {
+                uploadedVideos.push({
+                    src: url,
+                    caption: 'فيديو من الرابط',
+                    type: 'url'
+                });
+                updateVideoPreview();
+                document.getElementById('videoUrlInput').value = '';
+            } else {
+                showToast('الرجاء إدخال رابط صحيح!', 'error');
+            }
+        }
+        
+        function handleYoutubeUrl(videoId) {
+            if (videoId) {
+                // Convert YouTube video ID to embed URL
+                let embedId = videoId;
+                if (videoId.includes('youtube.com/watch?v=')) {
+                    embedId = videoId.split('v=')[1].split('&')[0];
+                } else if (videoId.includes('youtu.be/')) {
+                    embedId = videoId.split('youtu.be/')[1];
+                }
+                
+                if (embedId) {
+                    uploadedVideos.push({
+                        src: 'https://www.youtube.com/embed/' + embedId,
+                        caption: 'فيديو يوتيوب',
+                        type: 'youtube'
+                    });
+                    updateVideoPreview();
+                    document.getElementById('youtubeUrlInput').value = '';
+                }
+            } else {
+                showToast('الرجاء إدخال معرف الفيديو!', 'error');
+            }
+        }
+        
+        function updateVideoPreview() {
+            const container = document.getElementById('videoPreview');
+            container.innerHTML = uploadedVideos.map((vid, idx) => `
+                <div style=\"position: relative; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 10px;\">
+                    ${vid.type === 'youtube' ? `
+                        <iframe src=\"${vid.src}\" style=\"width: 100%; height: 200px; border: none; border-radius: 8px;\" allowfullscreen></iframe>
+                    ` : vid.type === 'url' ? `
+                        <a href=\"${vid.src}\" target=\"_blank\" style=\"display: block; padding: 20px; background: white; border-radius: 8px; text-align: center;\">
+                            <i class=\"fas fa-external-link-alt\" style=\"font-size: 2rem; color: var(--primary);\"></i>
+                            <p style=\"margin-top: 10px;\">${vid.src.substring(0, 50)}...</p>
+                        </a>
+                    ` : `
+                        <video controls style=\"width: 100%; height: 200px; border-radius: 8px;\">
+                            <source src=\"${vid.src}\" type=\"video/mp4\">
+                        </video>
+                    `}
+                    <button onclick=\"removeVideo(${idx})\" style=\"position: absolute; top: 15px; left: 15px; background: var(--danger); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;\">
+                        <i class=\"fas fa-times\"></i>
+                    </button>
+                    <p style=\"font-size: 0.9rem; margin-top: 10px; text-align: center;\">${vid.caption}</p>
+                </div>
+            `).join('');
+        }
+        
+        function removeVideo(index) {
+            uploadedVideos.splice(index, 1);
+            updateVideoPreview();
+        }
+        
+        function saveLesson() {
+            const title = document.getElementById('lessonTitle').value.trim();
+            const content = document.getElementById('lessonContent').innerHTML.trim();
+            const errorEl = document.getElementById('lessonError');
+            
+            if (!title) {
+                errorEl.textContent = 'الرجاء إدخال عنوان الدرس!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            if (!content || content === '<br>') {
+                errorEl.textContent = 'الرجاء إدخال محتوى الدرس!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            // Add new lesson to first chapter
+            const newLesson = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                images: uploadedImages,
+                videos: uploadedVideos,
+                quiz: null,
+                game: null,
+                comments: []
+            };
+            
+            bookData.chapters[0].lessons.push(newLesson);
+            
+            closeLessonEditor();
+            renderChapters();
+            showToast('تم إضافة الدرس بنجاح!', 'success');
+        }
+        
+        // Quiz Editor Functions
+        let tempQuizQuestions = [];
+        
+        function openQuizEditor() {
+            document.getElementById('quizEditorModal').classList.add('active');
+            document.getElementById('quizTitle').value = '';
+            document.getElementById('quizQuestion').value = '';
+            document.getElementById('option0').value = '';
+            document.getElementById('option1').value = '';
+            document.getElementById('option2').value = '';
+            document.getElementById('option3').value = '';
+            document.getElementById('fillBlankAnswer').value = '';
+            tempQuizQuestions = [];
+            updateQuizQuestionsList();
+        }
+        
+        function closeQuizEditor() {
+            document.getElementById('quizEditorModal').classList.remove('active');
+        }
+        
+        function changeQuestionType() {
+            const type = document.getElementById('questionType').value;
+            document.getElementById('multipleOptions').style.display = type === 'multiple' ? 'block' : 'none';
+            document.getElementById('trueFalseOptions').style.display = type === 'truefalse' ? 'block' : 'none';
+            document.getElementById('fillBlanksOptions').style.display = type === 'fill' ? 'block' : 'none';
+        }
+        
+        let trueFalseAnswer = null;
+        
+        function selectTrueFalse(el, answer) {
+            document.querySelectorAll('.tf-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            trueFalseAnswer = answer;
+        }
+        
+        function addQuestionToQuiz() {
+            const type = document.getElementById('questionType').value;
+            const text = document.getElementById('quizQuestion').value.trim();
+            const errorEl = document.getElementById('quizError');
+            
+            if (!text) {
+                errorEl.textContent = 'الرجاء إدخال نص السؤال!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            let question = { type: type, text: text };
+            
+            if (type === 'multiple') {
+                const options = [
+                    document.getElementById('option0').value.trim(),
+                    document.getElementById('option1').value.trim(),
+                    document.getElementById('option2').value.trim(),
+                    document.getElementById('option3').value.trim()
+                ];
+                
+                if (options.some(o => !o)) {
+                    errorEl.textContent = 'الرجاء تعبئة جميع الخيارات!';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                
+                const correctIndex = document.querySelector('input[name="correctOption"]:checked').value;
+                question.options = options;
+                question.correctAnswer = parseInt(correctIndex);
+            } else if (type === 'truefalse') {
+                if (trueFalseAnswer === null) {
+                    errorEl.textContent = 'الرجاء اختيار الإجابة الصحيحة!';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                question.correctAnswer = trueFalseAnswer;
+            } else if (type === 'fill') {
+                const answer = document.getElementById('fillBlankAnswer').value.trim();
+                if (!answer) {
+                    errorEl.textContent = 'الرجاء إدخال الإجابة الصحيحة!';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                question.correctAnswer = answer;
+            }
+            
+            tempQuizQuestions.push(question);
+            document.getElementById('quizQuestion').value = '';
+            document.getElementById('option0').value = '';
+            document.getElementById('option1').value = '';
+            document.getElementById('option2').value = '';
+            document.getElementById('option3').value = '';
+            document.getElementById('fillBlankAnswer').value = '';
+            trueFalseAnswer = null;
+            document.querySelectorAll('.tf-option').forEach(opt => opt.classList.remove('selected'));
+            
+            updateQuizQuestionsList();
+            showToast('تم إضافة السؤال!', 'success');
+        }
+        
+        function updateQuizQuestionsList() {
+            const container = document.getElementById('quizQuestionsList');
+            if (tempQuizQuestions.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; text-align: center;">لم يتم إضافة أسئلة بعد</p>';
+            } else {
+                container.innerHTML = `
+                    <h4 style="margin-bottom: 10px;">الأسئلة المضافة (${tempQuizQuestions.length})</h4>
+                    ${tempQuizQuestions.map((q, idx) => `
+                        <div style="background: white; padding: 10px; border-radius: 8px; margin-bottom: 8px; border-right: 3px solid var(--primary);">
+                            ${idx + 1}. ${q.text.substring(0, 50)}${q.text.length > 50 ? '...' : ''}
+                        </div>
+                    `).join('')}
+                `;
+            }
+        }
+        
+        function saveQuiz() {
+            const title = document.getElementById('quizTitle').value.trim();
+            const errorEl = document.getElementById('gameError');
+            
+            if (!title) {
+                errorEl.textContent = 'الرجاء إدخال عنوان الاختبار!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            if (tempQuizQuestions.length === 0) {
+                errorEl.textContent = 'الرجاء إضافة سؤال واحد على الأقل!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            const newQuiz = {
+                id: 'quiz_' + Date.now(),
+                title: title,
+                questions: tempQuizQuestions
+            };
+            
+            // Add quiz to first chapter
+            bookData.chapters[0].quiz = newQuiz;
+            
+            closeQuizEditor();
+            renderChapters();
+            showToast('تم إنشاء الاختبار بنجاح!', 'success');
+        }
+        
+        // Game Editor Functions
+        let matchingPairsCount = 3;
+        
+        function openGameEditor() {
+            document.getElementById('gameEditorModal').classList.add('active');
+            document.getElementById('gameTitle').value = '';
+            document.getElementById('matchLeft0').value = '';
+            document.getElementById('matchRight0').value = '';
+            document.getElementById('matchLeft1').value = '';
+            document.getElementById('matchRight1').value = '';
+            document.getElementById('matchLeft2').value = '';
+            document.getElementById('matchRight2').value = '';
+            matchingPairsCount = 3;
+        }
+        
+        function closeGameEditor() {
+            document.getElementById('gameEditorModal').classList.remove('active');
+        }
+        
+        function changeGameType() {
+            const type = document.getElementById('gameType').value;
+            document.getElementById('matchingGameFields').style.display = type === 'matching' ? 'block' : 'none';
+            document.getElementById('orderingGameFields').style.display = type === 'ordering' ? 'block' : 'none';
+        }
+        
+        function addMatchingPair() {
+            const container = document.getElementById('matchingPairs');
+            const newPair = document.createElement('div');
+            newPair.style.cssText = 'display: flex; gap: 10px; margin-bottom: 10px;';
+            newPair.innerHTML = `
+                <input type="text" class="form-input" id="matchLeft${matchingPairsCount}" placeholder="العنصر">
+                <input type="text" class="form-input" id="matchRight${matchingPairsCount}" placeholder="التعريف">
+            `;
+            container.appendChild(newPair);
+            matchingPairsCount++;
+        }
+        
+        function addOrderingItem() {
+            const container = document.getElementById('orderingItems');
+            const newItem = document.createElement('input');
+            newItem.type = 'text';
+            newItem.className = 'form-input';
+            newItem.id = 'orderItem' + matchingPairsCount;
+            newItem.placeholder = 'عنصر جديد';
+            newItem.style.marginBottom = '10px';
+            container.appendChild(newItem);
+            matchingPairsCount++;
+        }
+        
+        function saveGame() {
+            const title = document.getElementById('gameTitle').value.trim();
+            const type = document.getElementById('gameType').value;
+            const errorEl = document.getElementById('gameError');
+            
+            if (!title) {
+                errorEl.textContent = 'الرجاء إدخال عنوان اللعبة!';
+                errorEl.classList.add('show');
+                return;
+            }
+            
+            let newGame = { id: 'game_' + Date.now(), title: title, type: type };
+            
+            if (type === 'matching') {
+                const items = [];
+                let valid = true;
+                for (let i = 0; i < matchingPairsCount; i++) {
+                    const left = document.getElementById('matchLeft' + i);
+                    const right = document.getElementById('matchRight' + i);
+                    if (left && right && left.value.trim() && right.value.trim()) {
+                        items.push({ id: i, text: left.value.trim() });
+                    }
+                }
+                
+                if (items.length < 2) {
+                    errorEl.textContent = 'الرجاء إضافة زوجين على الأقل!';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                
+                newGame.items = items;
+                // Add right side texts
+                newGame.rightTexts = [];
+                for (let i = 0; i < matchingPairsCount; i++) {
+                    const right = document.getElementById('matchRight' + i);
+                    if (right && right.value.trim()) {
+                        newGame.rightTexts.push({ id: i, text: right.value.trim() });
+                    }
+                }
+            } else {
+                const items = [];
+                let valid = true;
+                for (let i = 0; i < matchingPairsCount; i++) {
+                    const item = document.getElementById('orderItem' + i);
+                    if (item && item.value.trim()) {
+                        items.push({ id: i, text: item.value.trim() });
+                    }
+                }
+                
+                if (items.length < 2) {
+                    errorEl.textContent = 'الرجاء إضافة عنصرين على الأقل!';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                
+                newGame.items = items;
+            }
+            
+            // Add game to first chapter
+            bookData.chapters[0].game = newGame;
+            
+            closeGameEditor();
+            renderChapters();
+            showToast('تم إنشاء اللعبة بنجاح!', 'success');
+        }
+        
+        function deleteChapter() {
+            if (bookData.chapters.length <= 1) {
+                showToast('لا يمكن حذف الفصل الأخير!', 'error');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف هذا الفصل وجميع محتواه؟')) {
+                bookData.chapters.splice(currentChapterIndex, 1);
+                currentChapterIndex = 0;
+                renderChapters();
+                showChaptersView();
+                showToast('تم حذف الفصل بنجاح!', 'success');
+            }
+        }
+        
+        // Comment Functions
+        function addComment(lessonId) {
+            const input = document.getElementById('newComment');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('الرجاء كتابة تعليق!', 'error');
+                return;
+            }
+            
+            // Find lesson and add comment
+            for (const chapter of bookData.chapters) {
+                const lesson = chapter.lessons.find(l => l.id === lessonId);
+                if (lesson) {
+                    if (!lesson.comments) lesson.comments = [];
+                    lesson.comments.push({
+                        author: currentStudent.name,
+                        text: text,
+                        date: new Date().toLocaleDateString('ar-SA')
+                    });
+                    
+                    viewLesson(lessonId);
+                    showToast('تم إضافة التعليق!', 'success');
+                    return;
+                }
+            }
+        }
+        
+        // Utility Functions
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
